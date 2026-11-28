@@ -1,0 +1,3 @@
+[submodule "exploding_kittens"]
+	path = exploding_kittens
+	url = https://github.com/yongsin91/exploding_kittens.git
