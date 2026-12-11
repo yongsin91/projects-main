@@ -25,9 +25,9 @@
 | # | Title | Status | PR | Tests Added | Date |
 |---|-------|--------|-----|-------------|------|
 | 19 | No attack turn counter | ✅ Done | [PR #41](https://github.com/yongsin91/exploding_kittens/pull/41) | 7 E2E | 2026-12-11 |
-| 20 | No discard pile count | ⏳ Batch 3 (running) | — | — | — |
+| 20 | No discard pile count | ✅ Done | [PR #42](https://github.com/yongsin91/exploding_kittens/pull/42) | 3 E2E | 2026-12-11 |
 | 21 | Player stats tracked but never displayed | 📋 Batch 4 (ready) | — | — | — |
-| 22 | Action log capped at 20 entries | ⏳ Batch 3 (running) | — | — | — |
+| 22 | Action log capped at 20 entries | ✅ Done | [PR #43](https://github.com/yongsin91/exploding_kittens/pull/43) | 5 E2E | 2026-12-11 |
 | 23 | No card play animations | 📋 Batch 4 (ready) | — | — | — |
 | 24 | No favicon or meta theme-color | ✅ Done | [PR #38](https://github.com/yongsin91/exploding_kittens/pull/38) | — | 2026-12-11 |
 | 25 | No game settings persistence | ✅ Done | [PR #40](https://github.com/yongsin91/exploding_kittens/pull/40) | 6 E2E | 2026-12-11 |
@@ -40,7 +40,7 @@
 |-------|---------|--------|
 | 1 | #24, #29 | ✅ Complete |
 | 2 | #25, #19 | ✅ Complete |
-| 3 | #20, #22 | ⏳ Running |
+| 3 | #20, #22 | ✅ Complete |
 | 4 | #21, #23 | 📋 Ready |
 | 5 | #27 | 📋 Ready |
 
@@ -52,6 +52,8 @@
 - [Issue #29 — drawCard return shape](issue-29-drawcard-return/report.md)
 - [Issue #25 — Game settings persistence](issue-25-settings-persistence/report.md)
 - [Issue #19 — Attack turn counter](issue-19-attack-turn-counter/report.md)
+- [Issue #20 — Discard pile count](issue-20-discard-pile-count/report.md)
+- [Issue #22 — Action log buffer](issue-22-action-log/report.md)
 
 ---
 
