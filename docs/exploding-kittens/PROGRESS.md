@@ -17,7 +17,7 @@
 | 26 | Inconsistent function style | ✅ Done (prior) | [PR #34](https://github.com/yongsin91/exploding_kittens/pull/34) | — | Pre-existing |
 | 28 | No linting or formatting config | ✅ Done (prior) | [PR #32](https://github.com/yongsin91/exploding_kittens/pull/32) | — | Pre-existing |
 | 30 | createDeck playerCount param unused | ✅ Done (prior) | [PR #33](https://github.com/yongsin91/exploding_kittens/pull/33) | — | Pre-existing |
-| 27 | Excessive console.error/warn | 📋 Batch 5 (ready) | — | — | — |
+| 27 | Excessive console.error/warn | ✅ Done | [PR #46](https://github.com/yongsin91/exploding_kittens/pull/46) | — | 2026-12-11 |
 | 29 | drawCard return shape inconsistent | ✅ Done | [PR #39](https://github.com/yongsin91/exploding_kittens/pull/39) | 5 E2E | 2026-12-11 |
 
 ### P3 — UX Improvements (7 tickets)
@@ -42,7 +42,7 @@
 | 2 | #25, #19 | ✅ Complete |
 | 3 | #20, #22 | ✅ Complete |
 | 4 | #21, #23 | ✅ Complete |
-| 5 | #27 | 📋 Ready |
+| 5 | #27 | ✅ Complete |
 
 ---
 
@@ -56,6 +56,8 @@
 - [Issue #21 — Player stats display](issue-21-player-stats/report.md)
 - [Issue #23 — Card animations](issue-23-card-animations/report.md)
 - [Issue #22 — Action log buffer](issue-22-action-log/report.md)
+
+- [Issue #27 — Console cleanup](issue-27-console-cleanup/report.md)
 
 ---
 
