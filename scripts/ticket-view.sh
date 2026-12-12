@@ -13,8 +13,8 @@ import sys, json
 
 i = json.load(sys.stdin)
 labels = ", ".join(l["name"] for l in i.get("labels", []))
-print(f"Title:  {i[\"title\"]}")
-print(f"State:  {i[\"state\"]}")
+print(f"Title:  {i["title"]}")
+print(f"State:  {i["state"]}")
 print(f"Labels: {labels}")
 print()
 print("--- Body ---")

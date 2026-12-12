@@ -24,5 +24,5 @@ issues.sort(key=lambda i: (priority_rank(i.get("labels", [])), i["number"]))
 
 for i in issues:
     labels = ", ".join(l["name"] for l in i.get("labels", []))
-    print(f"#{i[\"number\"]}: {i[\"title\"]} | {labels}")
+    print(f"#{i["number"]}: {i["title"]} | {labels}")
 '
