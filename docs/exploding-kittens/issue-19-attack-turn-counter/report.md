@@ -13,6 +13,16 @@
 
 When a player is under attack, there's no visual indicator showing how many attack turns remain. Players can't see if they have 1 or 3 turns left.
 
+## Root Cause
+
+`attackTurnsRemaining` is tracked in game state but never rendered to the DOM:
+
+- **Set** in `05-turn-engine.js` `startTurn()` — applies `pendingAttackForNext` to the current player
+- **Decremented** in `13-flow.js` `handleTurnEnd()` — counts down after each turn under attack
+- **Stored** in `03-game-state.js` state object (line ~51)
+
+However, `10-ui-renderer.js`'s `renderGameScreen()` function — which renders all game UI — had no code to read `attackTurnsRemaining` or render any attack-related indicator. The state field existed and was correctly maintained by the game logic, but there was no corresponding DOM output. Players had no way to see how many attack turns remained.
+
 ## Fix Applied
 
 Added a visual attack turn counter indicator:
@@ -59,6 +69,13 @@ Added a visual attack turn counter indicator:
 | `styles/main.css` | Added .attack-turn-counter styles with color variants |
 | `index.html` | Added attack turn counter element |
 | `e2e/11-attack-turn-counter.spec.js` | New — 7 E2E tests |
+
+## Out of Scope
+
+- **Attack mechanic logic** — the increment, decrement, chaining, and cancellation of attack turns in `05-turn-engine.js` and `13-flow.js` was not modified. Only the UI rendering layer was touched.
+- **AI behavior** — AI decision-making when under attack was not changed.
+- **Card effects** — the Attack card's effect resolution in `06-card-effects.js` was not modified.
+- **CSS architecture** — new styles use existing CSS variables and conventions; no refactor of the stylesheet.
 
 ## Notes
 
