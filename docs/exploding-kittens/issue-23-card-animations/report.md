@@ -13,6 +13,10 @@
 
 Cards disappeared instantly when played or drawn. No visual feedback for the action.
 
+## Root Cause
+
+`renderDiscardPile()` and `renderPlayerHand()` in `10-ui-renderer.js` did full DOM replacement on every render — old elements were removed and new ones inserted with no transition classes. The `.opponent-panel--dead` CSS rule set `opacity: 0.5` statically with no `transition` property, so eliminated players vanished instantly. `handleDrawClick()` in `12-events.js` called `handleTurnEnd()` synchronously after drawing, so any draw visual was instantly overwritten by the next render cycle. No animation keyframes or transition classes existed in the codebase (one unrelated `.card--playing` keyframe existed for a different purpose).
+
 ## Fix Applied
 
 Added CSS transitions for card play/draw animations:
@@ -57,7 +61,7 @@ Tests use `startGame`/`waitForHumanTurn` + `page.evaluate` (NOT `setupControlled
 | `npm run test:e2e` | All 171 tests pass (5.5 min) |
 | CI | No GitHub Actions workflows configured |
 | Submodule pointer | Bumped in projects-main |
-| PR state | OPEN — left for manual review (not merged) |
+| PR state | MERGED (2026-12-11, PR #45, commit `d0e16bc`) |
 
 ## Files Changed
 
@@ -68,6 +72,13 @@ Tests use `startGame`/`waitForHumanTurn` + `page.evaluate` (NOT `setupControlled
 | `js/modules/12-events.js` | requestAnimationFrame deferral for draw animation |
 | `js/modules/03-game-state.js` | Added lastPlayedCardId, lastDrawnCardId to state |
 | `e2e/13-card-animations.spec.js` | New — 6 E2E tests |
+
+## Out of Scope
+
+- **`setupControlledGame` helper bug** — the E2E test helper has a pre-existing bug where `page.evaluate` state mutations don't take effect. Worked around by using `startGame`/`waitForHumanTurn` + direct `page.evaluate` instead. The helper itself was not fixed.
+- **Pre-existing `.card--playing` keyframe** — an unrelated animation existed in the CSS; left untouched.
+- **Animation timing/duration** — durations are hardcoded in CSS, not user-configurable.
+- **Unit tests** — no unit tests added; repo has no unit test infrastructure for UI animations.
 
 ## Notes
 
