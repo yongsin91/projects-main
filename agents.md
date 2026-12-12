@@ -107,6 +107,63 @@ Inside the pi session:
 
 ---
 
+## Testing Guidelines
+
+### What to test
+
+Test the **acceptance criteria** from the issue body, not every possible edge case. Each test should verify one observable behavior through the public API or UI — not internal implementation details (private functions, internal state, call counts).
+
+Cover these dimensions:
+
+- **Happy path** — the main behavior the ticket asks for. At least one test.
+- **Failure/edge cases** — what happens when things go wrong: empty inputs, invalid data, boundary conditions. Add tests for paths that could realistically fail in production.
+- **Regression prevention** — does the fix break existing behavior? Run the full suite, not just new tests.
+
+### What NOT to test
+
+- **Implementation details** — don't assert on internal function calls, private variable state, or DOM structure that isn't user-facing. If a refactor would break the test without changing behavior, the test is too tightly coupled.
+- **Redundant variations** — if two tests exercise the same code path with slightly different inputs and both pass/fail together, one is redundant. Remove it.
+- **Pre-existing behavior** — don't add tests for behavior the ticket didn't touch. The full E2E suite already covers regression for that.
+
+### How many tests is too much
+
+There's no fixed number. Use this principle: **if removing a test doesn't reduce your confidence that the fix is correct, the test is redundant.** Conversely, if you can think of a realistic scenario where the fix could break and no existing test would catch it, you're missing a test.
+
+Signs of over-testing:
+- Multiple tests that fail together and pass together when the fix is reverted — they're testing the same thing.
+- Tests that assert on DOM structure, CSS class names, or internal state rather than user-visible behavior.
+- Tests for edge cases that can't occur in normal gameplay or usage.
+
+Signs of under-testing:
+- Only a happy-path test, no failure/edge case coverage.
+- The fix changes a function's return shape but tests only check the success path.
+- No test would fail if the fix were reverted.
+
+### Sabotage run
+
+A sabotage run proves the regression test **bites** — that it would catch a regression, not just pass trivially.
+
+**When required:** any change that alters runtime behavior — logic changes, UI rendering, state transitions, API contracts, return shapes.
+
+**When N/A:** static changes with no runtime behavior — HTML metadata additions, config-only changes, dependency version bumps. State "N/A" explicitly in the report; don't silently skip.
+
+**How to perform:**
+1. Revert the fix (comment out the changed code, `git stash`, or restore the old version).
+2. Run the new tests.
+3. Confirm the expected tests **FAIL**. Note which tests still pass and why (e.g., they test behavior independent of the fix).
+4. Restore the fix.
+5. Confirm all tests **PASS**.
+
+**How to document** in the Tests Added section of `report.md`:
+```
+**Sabotage run:** Reverted <what was reverted> → N of M tests failed
+(the other tests still passed because <reason>). Restored → all M passed.
+```
+
+Be specific: name the function or code that was reverted, state exact failure counts, and explain why any tests still passed.
+
+---
+
 ### Step 5 — Write report.md
 
 **The coding agent that did the work writes the report — not the
