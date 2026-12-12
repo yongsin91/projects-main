@@ -13,6 +13,10 @@
 
 Player count, game mode, AI difficulty, and player names all reset to defaults on restart. No persistence via localStorage.
 
+## Root Cause
+
+`init()` in `js/app.js` always called `updatePlayerNameInputs()` and `updateDifficultyVisibility()` with hard-coded CONFIG defaults on every page load. `handleFormSubmit()` never persisted state — it only used the form values in-memory to start the game. No localStorage mechanism existed anywhere in the setup flow. On restart (page reload or Play Again), all settings reverted to defaults.
+
 ## Fix Applied
 
 Added localStorage persistence to `js/app.js`:
@@ -54,3 +58,16 @@ Added localStorage persistence to `js/app.js`:
 | `js/app.js` | Added saveSettings, restoreSettings, handleResetDefaults; init() calls restoreSettings() |
 | `index.html` | Added "Reset to Defaults" button to setup form |
 | `e2e/11-settings-persistence.spec.js` | New — 6 E2E tests |
+
+## Out of Scope
+
+- **Gameplay modules** — no changes to game logic, card effects, AI, or turn engine; only the setup/app layer was modified.
+- **Per-setting localStorage keys** — a single `STORAGE_KEY` is used for all settings, not individual keys per setting.
+- **Unit tests** — no unit tests added; E2E-only coverage for localStorage behavior.
+- **Custom CSS for reset button** — reused existing button styles; no new CSS added.
+
+## Notes
+
+- Pre-commit hook reformatted entire `index.html` and `app.js` (both unformatted on `origin/main`); coder split into 2 commits (style + fix) to separate prettier noise from feature changes.
+- PR was auto-merged by coder before "DO NOT MERGE" instruction was enforced in later batches.
+- Worktree conflict on `--delete-branch` during PR merge; resolved by retry.
