@@ -56,7 +56,7 @@ variation is how the ticket is selected.
 1. Select ticket  →  2. Create tmux session  →  3. Launch pi inside tmux
                                                               │
                                                               ▼
-6. Commit & push  ←  5. Write docs  ←  4. Analyze & solve in pi
+6. Commit & push  ←  5. Write report.md  ←  4. Analyze & solve in pi
 ```
 
 ---
@@ -178,11 +178,19 @@ Inside the pi session:
 
 ### Step 5 — Write Documentation
 
+**The coding agent that did the work writes the report — not the
+orchestrator.** The agent has fresh context: exact diffs, test counts,
+reasoning for design choices. The orchestrator should not reconstruct
+reports from session summaries.
+
 All documentation is saved under `projects-main` (not the submodule):
 
 ```
-docs/<repo-name>/issue-<num>-<summary>/<type>.md
+docs/<repo-name>/issue-<num>-<summary>/report.md
 ```
+
+One file per ticket. No separate `analysis.md`, `fix.md`, or `testing.md` —
+all information goes into a single `report.md` with the sections below.
 
 #### Folder naming convention
 
@@ -196,56 +204,6 @@ issue-<number>-<kebab-case-summary>
 | Issue #2, see future leak | `issue-2-seefuture-leak` |
 | Issue #11, no unit tests | `issue-11-unit-tests` |
 
-#### Document types
-
-| File | Purpose |
-|------|---------|
-| `analysis.md` | Technical analysis: ticket description, code flow, root cause, fix options, recommendation, testing plan |
-| `report.md` | Process report: objective, steps performed, key findings, artifacts, next steps |
-| `fix.md` | (If implemented) Description of the actual fix applied, files changed, diff summary |
-| `testing.md` | (If implemented) Test results, manual verification steps, regression notes |
-
-#### `analysis.md` template
-
-```markdown
-# Analysis: Issue #<num> — <ticket title>
-
-- **Repo:** [yongsin91/<repo>](https://github.com/yongsin91/<repo>)
-- **Ticket:** [Issue #<num>](https://github.com/yongsin91/<repo>/issues/<num>)
-- **Priority:** P<#> (<category>)
-- **Labels:** <labels>
-- **Status:** Open / Closed
-- **Date analyzed:** YYYY-MM-DD
-
----
-
-## Ticket Description
-<quoted issue body>
-
-## Code Flow
-<diagram or step-by-step trace>
-
-## Root Cause
-<explanation>
-
-## Proposed Fixes
-### Option A — <name>
-<code + pros/cons>
-### Option B — <name>
-<code + pros/cons>
-### Option C — <name>
-<code + pros/cons>
-
-## Recommendation
-<which option and why>
-
-## Testing Plan
-<steps to verify>
-
-## Files Reviewed
-<table of files read>
-```
-
 #### `report.md` template
 
 ```markdown
@@ -254,36 +212,61 @@ issue-<number>-<kebab-case-summary>
 - **Repo:** [yongsin91/<repo>](https://github.com/yongsin91/<repo>)
 - **Ticket:** [Issue #<num>](https://github.com/yongsin91/<repo>/issues/<num>)
 - **Priority:** P<#> (<category>)
+- **PR:** [PR #<num>](https://github.com/yongsin91/<repo>/pull/<num>) — <OPEN|MERGED> (<date>)
 - **Date:** YYYY-MM-DD
+- **Batch:** <batch number> (parallel with #<other>, or solo)
 
 ---
 
 ## Objective
-<one-line goal>
+<one-line goal — what the ticket asked for>
 
-## Steps Performed
-### 1. <step>
-<details>
-### 2. <step>
-<details>
-...
+## Root Cause
+<what was wrong and why. Include code flow trace or step-by-step
+diagnosis. This replaces the old analysis.md — capture the reasoning
+here while it's fresh.>
 
-## Key Findings
-<table>
+## Fix Applied
+<what was changed and why. Reference specific functions, return paths,
+CSS rules, etc. Include fix options considered if non-trivial.>
 
-## Artifacts
-| Path | Description |
-|------|-------------|
-| docs/.../analysis.md | ... |
-| docs/.../report.md | ... |
-| tmux session `<name>` | ... |
+## Tests Added
+<new test files, test count, what each test covers. Include sabotage
+run results (tests fail with old code, pass with fix).>
 
-## Tmux Session Status
-<tmux list-sessions output>
+## Verification
+| Check | Result |
+|-------|--------|
+| `npm run lint` | <0 errors, N warnings> |
+| `npm run test:unit` | <result, note pre-existing failures> |
+| `npm run test:e2e` | <N tests pass, runtime> |
+| CI | <checks status or "no workflows configured"> |
+| Submodule pointer | <bumped, commit hash> |
 
-## Next Steps
-<what to do if proceeding to implementation>
+## Files Changed
+| File | Change |
+|------|--------|
+| `<path>` | <one-line description> |
+
+## Out of Scope
+<what was deliberately not changed and why. Callers left as-is,
+pre-existing bugs noted, etc.>
+
+## Notes
+<anything noteworthy: turn-limit issues, worktree conflicts, batch
+interactions, billing interruptions, etc.>
 ```
+
+#### Key rules
+
+- **Write the report as the last step before commit & push** — not after
+  the PR is merged. The report captures the work-in-progress state.
+- **Update the PR status field** (OPEN → MERGED) and add merge date when
+  the orchestrator confirms the PR was merged.
+- **Be specific** — exact file paths, function names, test counts, commit
+  hashes. Avoid vague phrases like "various files" or "some tests".
+- **Out of Scope is mandatory** — explicitly state what was not changed.
+  This prevents reviewers from wondering about gaps.
 
 ---
 
@@ -294,11 +277,10 @@ All documentation commits go to `projects-main` on `main`:
 ```bash
 cd ~/projects/projects-main
 git add docs/
-git commit -m "docs: add analysis & report for <repo> issue #<num>
+git commit -m "docs: add report for <repo> issue #<num>
 
-<one-line summary of what was investigated>
+<one-line summary of what was done>
 
-- docs/<repo>/issue-<num>-<summary>/analysis.md
 - docs/<repo>/issue-<num>-<summary>/report.md"
 ```
 
@@ -312,7 +294,7 @@ git push origin main
 #### Commit message convention
 
 ```
-docs: add analysis & report for <repo> issue #<num>
+docs: add report for <repo> issue #<num>
 ```
 
 If a fix was also implemented in the submodule:
@@ -361,13 +343,13 @@ curl -s "https://api.github.com/repos/yongsin91/<repo>/issues/<num>" \
 tmux new-session -d -s "<summary>" -c ~/projects/projects-main/<repo>
 tmux send-keys -t "<summary>" "pi" Enter
 
-# 5. (after analysis is done) Write docs
+# 5. (after work is done) Write report
 mkdir -p docs/<repo>/issue-<num>-<summary>
-# ... write analysis.md and report.md ...
+# ... write report.md ...
 
 # 6. Commit & push
 git add docs/
-git commit -m "docs: add analysis & report for <repo> issue #<num>"
+git commit -m "docs: add report for <repo> issue #<num>"
 git pull --rebase origin main && git push origin main
 ```
 
@@ -386,7 +368,7 @@ User: "Work on issue #8 in exploding_kittens"
   ├─ Create tmux session: tmux new-session -d -s "nope-timeout" -c .../exploding_kittens
   ├─ Launch pi: tmux send-keys -t "nope-timeout" "pi" Enter
   ├─ Inside pi: read ticket, analyze code, implement fix, run tests
-  ├─ Write docs to docs/exploding-kittens/issue-8-nope-timeout/
+  ├─ Write report to docs/exploding-kittens/issue-8-nope-timeout/report.md
   └─ Commit & push to projects-main
 ```
 
@@ -401,11 +383,9 @@ reattach to review terminal output, test results, or continue work.
 |------|-----------|
 | Tmux session name | `<kebab-case-summary>` (2-4 words, no issue number) |
 | Docs folder | `docs/<repo-name>/issue-<num>-<kebab-summary>/` |
-| Analysis doc | `analysis.md` |
-| Report doc | `report.md` |
-| Fix doc (if implemented) | `fix.md` |
-| Testing doc (if implemented) | `testing.md` |
-| Docs commit message | `docs: add analysis & report for <repo> issue #<num>` |
+| Report doc | `report.md` (single file — no separate analysis/fix/testing) |
+| Who writes report | The coding agent that did the work (not the orchestrator) |
+| Docs commit message | `docs: add report for <repo> issue #<num>` |
 | Fix commit message (submodule) | `fix: <description> (fixes #<num>)` |
 | Submodule bump message | `Bump <submodule> submodule — fix #<num>` |
 | Remote protocol | SSH (`git@github.com:...`) |
