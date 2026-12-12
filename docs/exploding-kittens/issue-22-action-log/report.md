@@ -3,7 +3,7 @@
 - **Repo:** [yongsin91/exploding_kittens](https://github.com/yongsin91/exploding_kittens)
 - **Ticket:** [Issue #22](https://github.com/yongsin91/exploding_kittens/issues/22)
 - **Priority:** P3 (UX)
-- **PR:** [PR #43](https://github.com/yongsin91/exploding_kittens/pull/43) — OPEN (for user review)
+- **PR:** [PR #43](https://github.com/yongsin91/exploding_kittens/pull/43) — MERGED (2026-12-11)
 - **Date:** 2026-12-11
 - **Batch:** 3 (parallel with #20)
 

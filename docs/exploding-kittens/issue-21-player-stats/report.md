@@ -3,7 +3,7 @@
 - **Repo:** [yongsin91/exploding_kittens](https://github.com/yongsin91/exploding_kittens)
 - **Ticket:** [Issue #21](https://github.com/yongsin91/exploding_kittens/issues/21)
 - **Priority:** P3 (UX)
-- **PR:** [PR #44](https://github.com/yongsin91/exploding_kittens/pull/44) — OPEN (for user review)
+- **PR:** [PR #44](https://github.com/yongsin91/exploding_kittens/pull/44) — MERGED (2026-12-12)
 - **Date:** 2026-12-11
 - **Batch:** 4 (parallel with #23)
 
@@ -40,7 +40,13 @@ Added a post-game stats screen that displays when the game ends, showing each pl
 | Submodule pointer | Pending — PR still open for user review |
 | PR state | OPEN — left for manual review (not merged) |
 
+## Conflict Resolution
+
+PR #44 had merge conflicts after PRs #39, #42, #43, #45 merged to main. Conflicts in `js/modules/10-ui-renderer.js`, `styles/main.css`, `index.html` — overlapping CSS rules and DOM elements from other features. Resolved by rebasing onto `origin/main`, preserving both sets of changes. 191 tests pass after rebase.
+
 ## Notes
 
 - Coder correctly left PR open without merging (followed "DO NOT MERGE" instruction).
 - Worktree branch was `hermes/hermes-09b51370`, PR branch is `fix/issue-21-player-stats`.
+- Conflict resolved on 2026-12-12 via coder session. Force-pushed `6ff9c44...c900f3f`.
+- User merged PR after review.

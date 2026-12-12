@@ -3,7 +3,7 @@
 - **Repo:** [yongsin91/exploding_kittens](https://github.com/yongsin91/exploding_kittens)
 - **Ticket:** [Issue #27](https://github.com/yongsin91/exploding_kittens/issues/27)
 - **Priority:** P4 (code quality)
-- **PR:** [PR #46](https://github.com/yongsin91/exploding_kittens/pull/46) — OPEN (for user review)
+- **PR:** [PR #46](https://github.com/yongsin91/exploding_kittens/pull/46) — MERGED (2026-12-12)
 - **Date:** 2026-12-11
 - **Batch:** 5 (solo — touches all modules)
 
@@ -55,8 +55,17 @@ Reclassified 18 console calls that fire during normal gameplay, converting them 
 | `js/modules/05-turn-engine.js` | 4 console.error → window.debug() |
 | `js/modules/08-nope.js` | 2 console.error → window.debug(), 6 console.warn → window.debug() |
 
+## Conflict Resolution
+
+PR #46 had merge conflicts with PR #39 (drawCard return shape normalization). Both changes touched `drawCard()` in `js/modules/05-turn-engine.js`. Two conflict regions resolved:
+- Player not found: kept `window.debug()` (branch) + `{success, card, error}` return (main)
+- Draw pile empty: kept `window.debug()` (branch) + `{success, card, error}` return (main)
+
+184 tests pass after rebase. Force-pushed `ebda53e → 2d5dcfe` with `--force-with-lease`.
+
 ## Notes
 
 - Solo batch (no parallel ticket) to avoid conflicts since this touches all modules.
 - Coder correctly left PR open without merging.
 - No functional behavior change — only logging output changes.
+- Conflict resolved on 2026-12-12 via coder session. User merged PR after review.
